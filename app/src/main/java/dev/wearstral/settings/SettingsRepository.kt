@@ -14,14 +14,10 @@ import dev.wearstral.chat.ModelCatalog
 
 private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "settings")
 
-/**
- * the following takes care of storing the API key encrypted at rest (see [ApiKeyCipher]);
- * only ciphertext ever touches the disk.
- *
- * if there0s an unreadable stored value, it is discarded so the user is
- * simply asked for the key again instead of the app crashing, and a save that
- * cannot be encrypted is a logged no-op rather than a crash.
- */
+
+// the following takes care of storing the API key encrypted at rest (see [ApiKeyCipher]); only ciphertext ever touches the disk.
+// If a wrong value is given, it gets discarted and the question is asked again
+
 class SettingsRepository(private val context: Context) {
 
     val key: Flow<String?> = context.dataStore.data.map { prefs -> readKey(prefs) }

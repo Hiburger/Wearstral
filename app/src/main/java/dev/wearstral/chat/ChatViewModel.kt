@@ -113,7 +113,6 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
                 throw e
             } catch (e: Exception) {
                 android.util.Log.d(TAG, "failure ${e.javaClass.simpleName}: ${e.message?.take(120)}")
-                // the user's message stays in the list so it is not lost on failure
                 _state.update {
                     it.copy(isSending = false, error = errorFor(e))
                 }

@@ -315,8 +315,7 @@ fun ChatScreen(
 
     BackHandler(enabled = progress > 0.01f) { closePanel() }
 
-    // Rewind the panel list to the top once the panel is fully hidden, so it
-    // always reappears from the beginning (buttons included) on the next open.
+    // Rewind the panel list to the top once the panel is fully hidden
     LaunchedEffect(Unit) {
         snapshotFlow { panelOffset.value }.collect { offset ->
             if (offset < 1f &&
