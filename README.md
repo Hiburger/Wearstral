@@ -44,6 +44,8 @@ Later, I will try to add support for people that don't want to use their API or 
   obviously to talk to the Mistral servers).
 - **BYOK**: create a free API key at [console.mistral.ai/api-keys](https://console.mistral.ai/api-keys)
   and paste it once and... you're set ! :D
+- **Assistant**: Wearstral can be picked as the watch's default digital assistant app in the
+  Wear OS settings; invoking it opens the chat and starts dictation right away
 
 ## Status
 
@@ -57,9 +59,9 @@ Early development, but very very usable! :)
 4.  Single conversation with non-streaming replies -> OK
 5.  Conversation history -> OK
 6.  Voice input -> OK
-7.  Possibility to pick it as main assistant 
+7.  Possibility to pick it as main assistant -> OK 
 8.  SSE streaming responses with haptic feedback
-9.  Model picker
+9.  Model picker -> OK
 10. Add support for other AI providers via API key (Anthropic, Google, OpenAI, Mammouth AI, OpenRouter,...)
 11. Add possibility to use a very small local LLM, that will run on-device exclusively
 
