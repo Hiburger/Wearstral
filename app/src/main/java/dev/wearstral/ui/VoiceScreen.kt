@@ -123,7 +123,9 @@ fun VoiceScreen(
                                 onClick = { onLanguageTap(row.language.id) },
                                 onLongClick = {
                                     if (row.downloaded) {
-                                        haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                                        if (HapticSwitch.enabled) {
+                                            haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                                        }
                                         selected = row
                                     }
                                 }

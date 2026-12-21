@@ -58,6 +58,8 @@ class MainActivity : ComponentActivity() {
                     keyStateFlow = settingsViewModel.state,
                     chatStateFlow = chatViewModel.state,
                     nostalgicModeFlow = settingsViewModel.nostalgicMode,
+                    hapticsEnabledFlow = settingsViewModel.hapticsEnabled,
+                    modelFlow = settingsViewModel.model,
                     historyFlow = chatViewModel.history,
                     activeConversationIdFlow = chatViewModel.activeConversationId,
                     voiceRowsFlow = voiceViewModel.rows,
@@ -72,8 +74,12 @@ class MainActivity : ComponentActivity() {
                     onSaveKey = settingsViewModel::saveKey,
                     onClearKey = settingsViewModel::clearKey,
                     onSetNostalgic = settingsViewModel::setNostalgicMode,
+                    onSetHaptics = settingsViewModel::setHapticsEnabled,
+                    onSetModel = settingsViewModel::setModel,
                     onVoiceTap = chatViewModel::onVoiceTap,
                     onVoiceFinalConsumed = chatViewModel::onVoiceFinalConsumed,
+                    voiceRequestFlow = chatViewModel.voiceRequest,
+                    onVoiceRequestConsumed = chatViewModel::onVoiceRequestConsumed,
                     onVoiceLanguageTap = voiceViewModel::onLanguageTap,
                     onVoiceLanguageDelete = voiceViewModel::onDeleteLanguageTap
                 )

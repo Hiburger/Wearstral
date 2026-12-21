@@ -100,7 +100,9 @@ fun HistoryScreen(
                                 .combinedClickable(
                                     onClick = { onOpen(conversation.id) },
                                     onLongClick = {
-                                        haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                                        if (HapticSwitch.enabled) {
+                                            haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                                        }
                                         selected = conversation
                                     }
                                 )

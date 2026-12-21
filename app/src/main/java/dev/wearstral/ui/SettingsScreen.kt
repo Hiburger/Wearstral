@@ -25,6 +25,8 @@ import androidx.compose.material.icons.filled.CloudDownload
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Mic
+import androidx.compose.material.icons.filled.Memory
+import androidx.compose.material.icons.filled.Vibration
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -65,7 +67,10 @@ import dev.wearstral.update.UpdateChecker
 fun SettingsScreen(
     nostalgic: Boolean,
     onToggleNostalgic: (Boolean) -> Unit,
+    hapticsEnabled: Boolean,
+    onToggleHaptics: (Boolean) -> Unit,
     onOpenApiKey: () -> Unit,
+    onOpenModel: () -> Unit,
     onOpenVoice: () -> Unit,
     onClearHistory: () -> Unit,
     onOpenInfo: () -> Unit,
@@ -147,6 +152,30 @@ fun SettingsScreen(
                         .clip(RoundedCornerShape(14.dp))
                         .background(SurfaceColor)
                         .border(1.dp, BorderColor, RoundedCornerShape(14.dp))
+                        .clickable { onOpenModel() }
+                        .padding(horizontal = 14.dp, vertical = 12.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Filled.Memory,
+                        contentDescription = null,
+                        tint = colorResource(R.color.mistral_orange),
+                        modifier = Modifier.size(22.dp)
+                    )
+                    Text(
+                        text = stringResource(R.string.settings_model),
+                        style = TextStyle(fontSize = 15.sp, color = Color.White)
+                    )
+                }
+            }
+            item {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(14.dp))
+                        .background(SurfaceColor)
+                        .border(1.dp, BorderColor, RoundedCornerShape(14.dp))
                         .clickable { onOpenVoice() }
                         .padding(horizontal = 14.dp, vertical = 12.dp),
                     verticalAlignment = Alignment.CenterVertically,
@@ -190,6 +219,34 @@ fun SettingsScreen(
                         overflow = TextOverflow.Ellipsis
                     )
                     MiniToggle(checked = nostalgic)
+                }
+            }
+            item {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(14.dp))
+                        .background(SurfaceColor)
+                        .border(1.dp, BorderColor, RoundedCornerShape(14.dp))
+                        .clickable { onToggleHaptics(!hapticsEnabled) }
+                        .padding(horizontal = 14.dp, vertical = 12.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Filled.Vibration,
+                        contentDescription = null,
+                        tint = colorResource(R.color.mistral_orange),
+                        modifier = Modifier.size(22.dp)
+                    )
+                    Text(
+                        text = stringResource(R.string.settings_haptics),
+                        style = TextStyle(fontSize = 15.sp, color = Color.White),
+                        modifier = Modifier.weight(1f),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                    MiniToggle(checked = hapticsEnabled)
                 }
             }
             item {

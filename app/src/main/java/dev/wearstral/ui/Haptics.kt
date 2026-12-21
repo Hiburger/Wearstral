@@ -5,12 +5,21 @@ import android.os.Build
 import android.os.VibrationEffect
 import android.os.Vibrator
 import android.os.VibratorManager
+import android.util.Log
 
 // ALL THE BITS!!!!!! (or HAPTICS?)
 
 enum class Haptic { Tick, Click, HeavyClick }
 
+object HapticSwitch {
+    @Volatile var enabled: Boolean = true
+}
+
+private const val TAG = "WearstralHaptics"
+
 fun Context.haptic(haptic: Haptic) {
+    Log.d(TAG, "haptic=$haptic enabled=${HapticSwitch.enabled}")
+    if (!HapticSwitch.enabled) return
     val vibrator = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
         (getSystemService(Context.VIBRATOR_MANAGER_SERVICE) as? VibratorManager)?.defaultVibrator
     } else {

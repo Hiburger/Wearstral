@@ -10,6 +10,7 @@ import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
+import dev.wearstral.chat.ModelCatalog
 
 private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "settings")
 
@@ -64,6 +65,23 @@ class SettingsRepository(private val context: Context) {
         context.dataStore.edit { prefs -> prefs.remove(KEY_VOICE_LANGUAGE) }
     }
 
+    /** The selected chat model id; falls back to the catalog default when missing or unknown. */
+    val model: Flow<String> = context.dataStore.data.map { prefs ->
+        prefs[KEY_MODEL]?.takeIf { ModelCatalog.byId(it) != null } ?: ModelCatalog.default.id
+    }
+
+    suspend fun setModel(id: String) {
+        if (ModelCatalog.byId(id) == null) return
+        context.dataStore.edit { prefs -> prefs[KEY_MODEL] = id }
+    }
+
+    val hapticsEnabled: Flow<Boolean> =
+        context.dataStore.data.map { prefs -> prefs[KEY_HAPTICS] ?: true }
+
+    suspend fun setHapticsEnabled(enabled: Boolean) {
+        context.dataStore.edit { prefs -> prefs[KEY_HAPTICS] = enabled }
+    }
+
     private suspend fun readKey(prefs: Preferences): String? {
         val encrypted = prefs[KEY_API_ENCRYPTED] ?: return null
         return runCatching { ApiKeyCipher.decrypt(encrypted) }
@@ -79,6 +97,8 @@ class SettingsRepository(private val context: Context) {
         val KEY_API_ENCRYPTED = stringPreferencesKey("api_key_encrypted")
         val KEY_NOSTALGIC = booleanPreferencesKey("nostalgic_mode")
         val KEY_VOICE_LANGUAGE = stringPreferencesKey("voice_language")
+        val KEY_MODEL = stringPreferencesKey("model")
+        val KEY_HAPTICS = booleanPreferencesKey("haptics_enabled")
 
         @Deprecated("pre-encryption storage; removed on the next save or clear")
         val KEY_API_PLAINTEXT_LEGACY = stringPreferencesKey("api_key")

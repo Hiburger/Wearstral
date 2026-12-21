@@ -26,6 +26,8 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
 
     private val voiceLanguage = settingsRepository.voiceLanguage
         .stateIn(viewModelScope, SharingStarted.Eagerly, null)
+    private val activeModel = settingsRepository.model
+        .stateIn(viewModelScope, SharingStarted.Eagerly, ModelCatalog.default.id)
     private val voiceController = VoiceInputController(VoiceModelRepository(app)) {
         voiceLanguage.value
     }
@@ -81,7 +83,7 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
 
     fun send(apiKey: String, text: String) {
         val prompt = text.trim()
-        android.util.Log.d(TAG, "send() prompt='${prompt.take(20)}' busy=${_state.value.isSending}")
+        android.util.Log.d(TAG, "send() model=${activeModel.value} prompt='${prompt.take(20)}' busy=${_state.value.isSending}")
         if (prompt.isEmpty() || _state.value.isSending) return
 
         _state.update {
@@ -96,7 +98,8 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
             try {
                 val reply = client.chat(
                     apiKey,
-                    _state.value.messages.takeLast(MAX_CONTEXT_MESSAGES)
+                    _state.value.messages.takeLast(MAX_CONTEXT_MESSAGES),
+                    activeModel.value
                 )
                 android.util.Log.d(TAG, "success len=${reply.length}")
                 _state.update {

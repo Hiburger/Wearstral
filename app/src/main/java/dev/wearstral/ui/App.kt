@@ -22,6 +22,7 @@ import androidx.wear.compose.navigation.rememberSwipeDismissableNavController
 import dev.wearstral.R
 import dev.wearstral.chat.ChatState
 import dev.wearstral.chat.Conversation
+import dev.wearstral.chat.ModelCatalog
 import dev.wearstral.voice.VoiceLanguageUi
 import dev.wearstral.voice.VoiceState
 import kotlinx.coroutines.flow.StateFlow
@@ -37,6 +38,8 @@ fun App(
     keyStateFlow: StateFlow<ApiKeyState>,
     chatStateFlow: StateFlow<ChatState>,
     nostalgicModeFlow: StateFlow<Boolean>,
+    hapticsEnabledFlow: StateFlow<Boolean>,
+    modelFlow: StateFlow<String>,
     historyFlow: StateFlow<List<Conversation>>,
     activeConversationIdFlow: StateFlow<Long>,
     voiceRowsFlow: StateFlow<List<VoiceLanguageUi>>,
@@ -51,12 +54,16 @@ fun App(
     onSaveKey: (String) -> Unit,
     onClearKey: () -> Unit,
     onSetNostalgic: (Boolean) -> Unit,
+    onSetHaptics: (Boolean) -> Unit,
+    onSetModel: (String) -> Unit,
     onVoiceTap: () -> Unit,
     onVoiceFinalConsumed: () -> Unit,
+    onVoiceRequestConsumed: () -> Unit,
     onVoiceLanguageTap: (String) -> Unit,
     onVoiceLanguageDelete: (String) -> Unit
 ) {
     val nostalgic by nostalgicModeFlow.collectAsState()
+    val hapticsEnabled by hapticsEnabledFlow.collectAsState()
     val keyState by keyStateFlow.collectAsState()
     when (keyState) {
         ApiKeyState.Loading -> AppScaffold(timeText = { TimeText() }) {
@@ -163,10 +170,21 @@ fun App(
                     SettingsScreen(
                         nostalgic = nostalgic,
                         onToggleNostalgic = onSetNostalgic,
+                        hapticsEnabled = hapticsEnabled,
+                        onToggleHaptics = onSetHaptics,
                         onOpenApiKey = { navController.navigate("key") },
+                        onOpenModel = { navController.navigate("model") },
                         onOpenVoice = { navController.navigate("voice") },
                         onClearHistory = onClearHistory,
                         onOpenInfo = { navController.navigate("info") }
+                    )
+                }
+                composable("model") {
+                    val modelId by modelFlow.collectAsState()
+                    ModelScreen(
+                        models = ModelCatalog.all,
+                        activeId = modelId,
+                        onSelect = onSetModel
                     )
                 }
                 composable("key") {

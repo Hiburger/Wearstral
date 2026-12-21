@@ -10,13 +10,12 @@ import java.net.URL
 class MistralApiException(val code: Int, val body: String) :
     Exception("Mistral API error $code")
 
-// mistral small is used as the default model because the API requires a default model. A model picker is planned! ^^
+// the model is passed per call from the picker (see ModelCatalog)
 class MistralClient(
-    private val endpoint: String = "https://api.mistral.ai/v1/chat/completions",
-    private val model: String = "mistral-small-latest"
+    private val endpoint: String = "https://api.mistral.ai/v1/chat/completions"
 ) {
 
-    suspend fun chat(apiKey: String, messages: List<ChatMessage>): String =
+    suspend fun chat(apiKey: String, messages: List<ChatMessage>, model: String): String =
         withContext(Dispatchers.IO) {
             val request = JSONObject()
                 .put("model", model)
