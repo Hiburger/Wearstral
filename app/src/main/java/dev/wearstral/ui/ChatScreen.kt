@@ -343,7 +343,10 @@ fun ChatScreen(
                         .fillMaxSize()
                         .padding(top = 32.dp, bottom = 44.dp, start = 24.dp, end = 24.dp)
                         .rotaryScrollable(
-                            behavior = RotaryScrollableDefaults.behavior(scrollableState = listState),
+                            behavior = RotaryScrollableDefaults.behavior(
+                                scrollableState = listState,
+                                hapticFeedbackEnabled = listState.canScrollForward || listState.canScrollBackward
+                            ),
                             focusRequester = chatFocusRequester,
                             reverseDirection = true
                         )
