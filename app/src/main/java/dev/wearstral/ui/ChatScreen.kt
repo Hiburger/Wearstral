@@ -212,7 +212,7 @@ fun ChatScreen(
         }
         prevVoiceActive = active
         if (current is VoiceState.Listening) {
-            input = current.partial
+            input = mergeVoiceText(inputBeforeVoice, current.partial)
             voiceHintRes = null
         } else if (current is VoiceState.Failed) {
             context.haptic(Haptic.HeavyClick)
@@ -232,7 +232,7 @@ fun ChatScreen(
 
     LaunchedEffect(voiceFinal) {
         voiceFinal?.let { text ->
-            input = text.ifBlank { inputBeforeVoice }
+            input = mergeVoiceText(inputBeforeVoice, text)
             onVoiceFinalConsumed()
         }
     }
@@ -473,10 +473,13 @@ fun ChatScreen(
                                 )
                                 Text(
                                     text = stringResource(greetingRes),
-                                    style = TextStyle(fontSize = 13.sp, color = MutedColor),
+                                    style = TextStyle(
+                                        fontSize = 13.sp,
+                                        lineHeight = 18.sp,
+                                        color = MutedColor
+                                    ),
                                     textAlign = TextAlign.Center,
                                     maxLines = 2,
-                                    overflow = TextOverflow.Ellipsis,
                                     modifier = Modifier
                                         .fillMaxWidth()
                                         .padding(top = 10.dp)
@@ -697,6 +700,12 @@ private fun PanelConversationRow(
         )
     }
 }
+
+private fun mergeVoiceText(typed: String, transcript: String): String =
+    listOf(typed, transcript)
+        .map { it.trim() }
+        .filter { it.isNotEmpty() }
+        .joinToString(" ")
 
 private val inlineMarkdown = Regex(
     pattern = "\\*\\*(.+?)\\*\\*|__(.+?)__|~~(.+?)~~|`([^`]+)`|\\*(.+?)\\*|_(.+?)_"
