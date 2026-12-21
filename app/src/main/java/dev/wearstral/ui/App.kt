@@ -3,6 +3,7 @@ package dev.wearstral.ui
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -12,6 +13,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalView
 import androidx.wear.compose.material3.AppScaffold
 import androidx.wear.compose.material3.CircularProgressIndicator
 import androidx.wear.compose.material3.Text
@@ -67,6 +69,12 @@ fun App(
     val nostalgic by nostalgicModeFlow.collectAsState()
     val hapticsEnabled by hapticsEnabledFlow.collectAsState()
     val keyState by keyStateFlow.collectAsState()
+    val view = LocalView.current
+    DisposableEffect(hapticsEnabled) {
+        android.util.Log.d("WearstralHaptics", "view haptics enabled=$hapticsEnabled")
+        view.isHapticFeedbackEnabled = hapticsEnabled
+        onDispose { view.isHapticFeedbackEnabled = true }
+    }
     when (keyState) {
         ApiKeyState.Loading -> AppScaffold(timeText = { TimeText() }) {
             Box(
