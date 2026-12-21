@@ -1,5 +1,7 @@
 package dev.wearstral.ui
 
+import android.content.Intent
+import android.net.Uri
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -215,8 +217,9 @@ fun SettingsScreen(
                 }
             }
             item {
-                val apkUrl =
-                    (updateState as? UpdateChecker.UpdateState.UpdateAvailable)?.release?.apkUrl
+                val release =
+                    (updateState as? UpdateChecker.UpdateState.UpdateAvailable)?.release
+                val apkUrl = release?.apkUrl
                 val busy = downloading || updateState is UpdateChecker.UpdateState.Checking
                 Row(
                     modifier = Modifier
@@ -238,6 +241,14 @@ fun SettingsScreen(
                                             onProgress = { p -> downloadProgress = p }
                                         ).onFailure { downloadFailed = true }
                                         downloading = false
+                                    }
+                                }
+
+                                release != null -> {
+                                    runCatching {
+                                        context.startActivity(
+                                            Intent(Intent.ACTION_VIEW, Uri.parse(release.htmlUrl))
+                                        )
                                     }
                                 }
 
