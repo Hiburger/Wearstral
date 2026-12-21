@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="wearstral.png" width="120" alt="Wearstral logo">
+  <img src="wearstral.png" width="200" alt="Wearstral logo">
 </p>
 
 # Wearstral
