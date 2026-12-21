@@ -155,6 +155,7 @@ fun ChatScreen(
     onOpenConversation: (Long) -> Unit,
     onVoiceTap: () -> Unit,
     onVoiceFinalConsumed: () -> Unit,
+    onVoiceRequestConsumed: () -> Unit,
     openPanelOnChat: Boolean = false,
     onPanelConsumed: () -> Unit = {},
     modifier: Modifier = Modifier
@@ -234,6 +235,14 @@ fun ChatScreen(
         voiceFinal?.let { text ->
             input = mergeVoiceText(inputBeforeVoice, text)
             onVoiceFinalConsumed()
+        }
+    }
+
+    // the system assistant intent lands here
+    LaunchedEffect(voiceRequest) {
+        if (voiceRequest) {
+            requestVoice()
+            onVoiceRequestConsumed()
         }
     }
 

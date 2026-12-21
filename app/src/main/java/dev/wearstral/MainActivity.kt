@@ -51,6 +51,7 @@ class MainActivity : ComponentActivity() {
                 ContextCompat.RECEIVER_EXPORTED
             )
         }
+        handleAssistIntent(intent)
         setContent {
             MaterialTheme {
                 App(
@@ -77,6 +78,18 @@ class MainActivity : ComponentActivity() {
                     onVoiceLanguageDelete = voiceViewModel::onDeleteLanguageTap
                 )
             }
+        }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        handleAssistIntent(intent)
+    }
+
+// system assistant intent that opens chat and starts dictation.
+    private fun handleAssistIntent(intent: Intent?) {
+        if (intent?.action == Intent.ACTION_ASSIST) {
+            chatViewModel.requestVoiceInput()
         }
     }
 }

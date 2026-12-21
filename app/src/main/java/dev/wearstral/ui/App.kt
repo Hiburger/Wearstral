@@ -77,6 +77,14 @@ fun App(
         is ApiKeyState.Set -> {
             val navController = rememberSwipeDismissableNavController()
             var openPanelOnChat by remember { mutableStateOf(false) }
+            // an assistant request while on another screen brings the chat
+            // back to the front, where the dictation request is consumed
+            val voiceRequest by voiceRequestFlow.collectAsState()
+            LaunchedEffect(voiceRequest) {
+                if (voiceRequest) {
+                    navController.popBackStack("chat", inclusive = false)
+                }
+            }
             SwipeDismissableNavHost(
                 navController = navController,
                 startDestination = "chat"
@@ -89,6 +97,7 @@ fun App(
                     val voiceState by voiceStateFlow.collectAsState()
                     val voiceFinal by voiceFinalFlow.collectAsState()
                     val voiceRows by voiceRowsFlow.collectAsState()
+                    val voiceRequest by voiceRequestFlow.collectAsState()
                     val apiKey = (destKeyState as? ApiKeyState.Set)?.key
                     if (apiKey != null) {
                         ChatScreen(
@@ -106,6 +115,7 @@ fun App(
                             onOpenConversation = onOpenConversation,
                             onVoiceTap = onVoiceTap,
                             onVoiceFinalConsumed = onVoiceFinalConsumed,
+                            onVoiceRequestConsumed = onVoiceRequestConsumed,
                             openPanelOnChat = openPanelOnChat,
                             onPanelConsumed = { openPanelOnChat = false }
                         )

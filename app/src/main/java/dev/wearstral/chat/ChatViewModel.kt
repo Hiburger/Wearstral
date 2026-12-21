@@ -36,6 +36,18 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
     fun onVoiceTap() = voiceController.tap()
     fun onVoiceFinalConsumed() = voiceController.clearFinal()
 
+    // raised when the system assistant intent asks to start dictating; done through the normal mic-permission flow
+    private val _voiceRequest = MutableStateFlow(false)
+    val voiceRequest: StateFlow<Boolean> = _voiceRequest.asStateFlow()
+
+    fun requestVoiceInput() {
+        _voiceRequest.value = true
+    }
+
+    fun onVoiceRequestConsumed() {
+        _voiceRequest.value = false
+    }
+
     private val _state = MutableStateFlow(ChatState())
     val state: StateFlow<ChatState> = _state.asStateFlow()
 
