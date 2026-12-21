@@ -57,9 +57,6 @@
     <string name="info_model">AI model</string>
     <string name="info_voice">Voice model</string>
     <string name="info_voice_none">Not set up</string>
-    <string name="info_nostalgic">Nostalgic mode</string>
-    <string name="info_on">On</string>
-    <string name="info_off">Off</string>
     <string name="settings_clear_history">Delete chat history</string>
     <string name="settings_cleared">All chats deleted !</string>
     <string name="settings_clear_confirm">Confirm delete</string>

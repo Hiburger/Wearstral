@@ -15,7 +15,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ChatBubble
 import androidx.compose.material.icons.filled.Memory
 import androidx.compose.material.icons.filled.Mic
-import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -40,7 +39,6 @@ import dev.wearstral.R
 fun InfoScreen(
     version: String,
     modelName: String,
-    nostalgic: Boolean,
     voiceModel: String?,
     modifier: Modifier = Modifier
 ) {
@@ -82,15 +80,6 @@ fun InfoScreen(
                     icon = Icons.Filled.Mic,
                     title = stringResource(R.string.info_voice),
                     value = voiceModel ?: stringResource(R.string.info_voice_none)
-                )
-            }
-            item {
-                InfoCard(
-                    icon = Icons.Filled.Favorite,
-                    title = stringResource(R.string.info_nostalgic),
-                    value = stringResource(
-                        if (nostalgic) R.string.info_on else R.string.info_off
-                    )
                 )
             }
         }

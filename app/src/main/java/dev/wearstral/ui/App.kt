@@ -148,6 +148,7 @@ fun App(
                 }
                 composable("info") {
                     val voiceRows by voiceRowsFlow.collectAsState()
+                    val modelId by modelFlow.collectAsState()
                     val context = LocalContext.current
                     val version = try {
                         context.packageManager
@@ -157,8 +158,7 @@ fun App(
                     }
                     InfoScreen(
                         version = version,
-                        modelName = "mistral-small-latest",
-                        nostalgic = nostalgic,
+                        modelName = ModelCatalog.byId(modelId)?.name ?: modelId,
                         voiceModel = voiceRows.firstOrNull { it.active }?.language?.name
                     )
                 }
