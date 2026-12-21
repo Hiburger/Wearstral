@@ -45,12 +45,12 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
     val history: StateFlow<List<Conversation>> = historyRepository.history
 
     fun deleteConversation(id: Long) {
-        sendJob?.cancel()
-        historyRepository.delete(id)
         if (_activeConversationId.value == id) {
+            sendJob?.cancel()
             _activeConversationId.value = System.currentTimeMillis()
             _state.update { ChatState() }
         }
+        historyRepository.delete(id)
     }
 
     fun newChat() {
@@ -112,8 +112,11 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun openConversation(id: Long) {
+        if (id == _activeConversationId.value) return
         sendJob?.cancel()
         val target = historyRepository.history.value.firstOrNull { it.id == id } ?: return
+        // save the current conversation first
+        persistCurrent()
         _activeConversationId.value = target.id
         _state.update { ChatState(messages = target.messages) }
     }
