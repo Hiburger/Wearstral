@@ -66,6 +66,7 @@ class MainActivity : ComponentActivity() {
                     voiceStateFlow = chatViewModel.voiceState,
                     voiceFinalFlow = chatViewModel.voiceFinal,
                     onSend = chatViewModel::send,
+                    onErrorDismiss = chatViewModel::dismissError,
                     onNewChat = chatViewModel::newChat,
                     onOpenConversation = chatViewModel::openConversation,
                     onDeleteConversation = chatViewModel::deleteConversation,

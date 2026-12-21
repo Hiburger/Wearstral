@@ -121,6 +121,10 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    fun dismissError() {
+        _state.update { it.copy(error = null) }
+    }
+
     fun togglePin(id: Long) {
         val conversation = historyRepository.history.value.firstOrNull { it.id == id } ?: return
         historyRepository.setPinned(id, !conversation.pinned)

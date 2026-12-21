@@ -87,5 +87,8 @@
     <string name="chat_error_rate_limited">Rate limited, try again shortly</string>
     <string name="chat_error_server">Mistral server error, try again</string>
     <string name="chat_error_network">Network error, check your connection</string>
+    <string name="error_offline_title">Are you connected?</string>
+    <string name="error_offline_body">You appear to be offline. Connect to Wi-Fi or your phone.</string>
+    <string name="error_offline_ok">OK</string>
     <string name="chat_error_unknown">Something went wrong !</string>
 </resources>

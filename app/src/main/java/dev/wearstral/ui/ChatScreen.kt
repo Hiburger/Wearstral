@@ -19,6 +19,7 @@ import androidx.compose.foundation.focusable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
@@ -148,7 +149,9 @@ fun ChatScreen(
     voiceState: VoiceState,
     voiceFinal: String?,
     voiceReady: Boolean,
+    voiceRequest: Boolean,
     onSend: (String) -> Unit,
+    onErrorDismiss: () -> Unit,
     onNewChat: () -> Unit,
     onOpenSettings: () -> Unit,
     onOpenHistory: () -> Unit,
@@ -440,7 +443,8 @@ fun ChatScreen(
                             }
                         }
                     }
-                    if (state.isSending || state.error != null || voiceHintRes != null) {
+                    val inlineError = state.error?.takeIf { it != ChatError.Network }
+                    if (state.isSending || inlineError != null || voiceHintRes != null) {
                         item {
                             Box(
                                 modifier = Modifier.fillMaxWidth(),
@@ -450,7 +454,7 @@ fun ChatScreen(
                                     if (state.isSending) {
                                         ThinkingDots()
                                     }
-                                    state.error?.let { error ->
+                                    inlineError?.let { error ->
                                         Text(
                                             text = stringResource(error.displayRes()),
                                             style = TextStyle(fontSize = 12.sp, color = Color(0xFFFF8A65))
@@ -681,6 +685,69 @@ fun ChatScreen(
                     }
                 }
         )
+
+        // network errors modale
+        if (state.error == ChatError.Network) {
+            val dismiss = {
+                context.haptic(Haptic.Tick)
+                onErrorDismiss()
+            }
+            BackHandler { dismiss() }
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(Color.Black.copy(alpha = 0.6f))
+                    .clickable(
+                        indication = null,
+                        interactionSource = remember { MutableInteractionSource() }
+                    ) { dismiss() }
+            )
+            Column(
+                modifier = Modifier
+                    .align(Alignment.Center)
+                    .fillMaxWidth()
+                    .padding(horizontal = 20.dp)
+                    .clip(RoundedCornerShape(14.dp))
+                    .background(SurfaceColor)
+                    .border(1.dp, BorderColor, RoundedCornerShape(14.dp))
+                    .clickable(
+                        indication = null,
+                        interactionSource = remember { MutableInteractionSource() }
+                    ) { }
+                    .padding(16.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                Text(
+                    text = stringResource(R.string.error_offline_title),
+                    style = TextStyle(fontSize = 15.sp, color = Color.White),
+                    textAlign = TextAlign.Center
+                )
+                Text(
+                    text = stringResource(R.string.error_offline_body),
+                    style = TextStyle(fontSize = 12.sp, color = MutedColor),
+                    textAlign = TextAlign.Center
+                )
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(14.dp))
+                        .background(colorResource(R.color.mistral_orange))
+                        .clickable { dismiss() }
+                        .padding(vertical = 10.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = stringResource(R.string.error_offline_ok),
+                        style = TextStyle(
+                            fontSize = 14.sp,
+                            color = Color.White,
+                            fontWeight = FontWeight.Bold
+                        )
+                    )
+                }
+            }
+        }
     }
 }
 
